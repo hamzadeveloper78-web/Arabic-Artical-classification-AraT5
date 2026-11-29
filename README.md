@@ -186,8 +186,7 @@ Macro F1-score is particularly important because the dataset has an imbalanced c
 
 ## Author 
 Eng\Hamza AL-Arabi
-ااسل
-اااليالاشتا
+
 ## Licens
 
 A suitable license can be added according to the dataset usage permissions and project distribution requirements.
