@@ -2,7 +2,7 @@
 
 ## Overview
 
-This project aims to automatically classify Arabic articles into nine main categories using the pre-trained AraT5 language model.
+This is my first project in artificial intelligence in NLP . aims to automatically classify Arabic articles into nine main categories using the pre-trained AraT5 language model.
 
 It follows a supervised learning approach and applies Transfer Learning by fine-tuning AraT5 on a custom Arabic article dataset.
 
