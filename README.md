@@ -39,9 +39,9 @@ The dataset contains **95,832 Arabic articles** distributed across nine main cat
 
 The dataset is hosted on Google Drive.
 
-**[Download the Arabic Article Classification Dataset](https://drive.google.com/drive/folders/1sorTQ_I_4dJ8zpPJ9_l5vWVKRLA_qpiZ?usp=sharing)**
+**[Download Arabic Article Classification Dataset](https://drive.google.com/drive/folders/1sorTQ_I_4dJ8zpPJ9_l5vWVKRLA_qpiZ?usp=sharing)**
 
-Download the file:
+Download the following file:
 
 `dataset_9_classes_over_95k.json`
 
@@ -73,10 +73,22 @@ The project uses **AraT5**, a pre-trained Arabic language model.
 
 Transfer Learning is applied to adapt the model to the Arabic article classification task.
 
-Two classification approaches can be implemented and compared:
+The classification task can be implemented using either of the following approaches:
 
 1. **Sequence-to-Sequence Classification:** The model receives an article and generates its predicted category as text.
 2. **Encoder-Based Classification:** The AraT5 encoder is combined with a classification head to predict one of the nine categories.
+
+The exact architecture and training configuration should match the implementation used in the project notebook and saved model.
+
+## Fine-Tuned Model Weights
+
+The trained model files are hosted separately on Google Drive.
+
+**[Download Fine-Tuned AraT5 Model Weights](https://drive.google.com/drive/folders/16z8UBtURKtg0BJGV3VskK5er5F1OIKrO?usp=sharing)**
+
+These files are intended for loading the fine-tuned model and performing predictions on new Arabic articles.
+
+**Important:** The model architecture, configuration, tokenizer, and saved weights must be compatible. Download all required model files provided in the folder.
 
 ## Technology Stack
 
@@ -101,19 +113,29 @@ Visit [Google Colab](https://colab.research.google.com/) and open the project no
 
 Select:
 
-`Runtime → Change runtime type → T4 GPU` (or another available GPU).
+`Runtime → Change runtime type → T4 GPU`
+
+Or select another available GPU.
 
 ### 3. Install Dependencies
+
+Run the following command:
 
 ```python
 !pip install -q transformers datasets accelerate sentencepiece scikit-learn pandas numpy
 ```
 
-### 4. Load the Dataset
+### 4. Download the Dataset
 
-Download `dataset_9_classes_over_95k.json` from the Google Drive link above and upload it to your Colab session, or place it in your mounted Google Drive.
+Download `dataset_9_classes_over_95k.json` from the following link:
 
-### 5. Load the Dataset in Python
+[Download Dataset](https://drive.google.com/drive/folders/1sorTQ_I_4dJ8zpPJ9_l5vWVKRLA_qpiZ?usp=sharing)
+
+Upload the file to your Colab session or place it in your mounted Google Drive.
+
+### 5. Load the Dataset
+
+If the file is uploaded directly to Colab, use:
 
 ```python
 import pandas as pd
@@ -126,6 +148,12 @@ print("Dataset shape:", df.shape)
 print(df.head())
 ```
 
+Expected dataset shape:
+
+```text
+(95832, 5)
+```
+
 ### 6. Prepare the Data
 
 - Use `cleaned_content` as the input text.
@@ -135,7 +163,7 @@ print(df.head())
 
 ### 7. Fine-Tune AraT5
 
-Run the model training cells in the project notebook.
+Run the model training cells in the project notebook to fine-tune the pre-trained AraT5 model on the prepared dataset.
 
 ### 8. Evaluate the Model
 
@@ -147,13 +175,17 @@ Evaluate the trained model using:
 - Precision and Recall per class
 - Confusion Matrix
 
-### 9. Run Inference
+### 9. Load the Fine-Tuned Model
 
-Use the fine-tuned model to predict the category of new Arabic articles.
+Download the model files from the Google Drive model weights link.
+
+Load the model using the corresponding AraT5 architecture, configuration, and tokenizer to perform inference on new Arabic articles.
 
 ## Evaluation Metrics
 
-Macro F1-score is particularly important because the dataset has an imbalanced class distribution.
+The model is evaluated using standard classification metrics.
+
+Macro F1-score is particularly important because the dataset has an imbalanced class distribution. It gives equal importance to all nine categories regardless of their sample counts.
 
 ## Project Workflow
 
@@ -173,9 +205,9 @@ Macro F1-score is particularly important because the dataset has an imbalanced c
 - [x] Category unification.
 - [x] Arabic text preprocessing.
 - [x] Dataset preparation.
-- [ ] Model fine-tuning.
-- [ ] Model evaluation.
-- [ ] Inference implementation.
+- [x] Model fine-tuning.
+- [x] Model evaluation.
+- [x] Inference implementation.
 
 ## Future Work
 
@@ -184,15 +216,16 @@ Macro F1-score is particularly important because the dataset has an imbalanced c
 - Compare different AraT5 classification approaches.
 - Develop a user interface for Arabic article classification.
 
-## Author 
-Eng\Hamza AL-Arabi
+## Author
 
-## Licens
+Arabic Article Classification Using AraT5
+
+## License
 
 A suitable license can be added according to the dataset usage permissions and project distribution requirements.
 
 ## Note
 
-The dataset is hosted separately on Google Drive and is not included in this GitHub repository.
+The dataset and fine-tuned model weights are hosted separately on Google Drive and are not included in this GitHub repository.
 
 Please respect the original sources' copyright and applicable terms of use when accessing or redistributing the dataset.
