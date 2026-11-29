@@ -224,8 +224,3 @@ Arabic Article Classification Using AraT5
 
 A suitable license can be added according to the dataset usage permissions and project distribution requirements.
 
-## Note
-
-The dataset and fine-tuned model weights are hosted separately on Google Drive and are not included in this GitHub repository.
-
-Please respect the original sources' copyright and applicable terms of use when accessing or redistributing the dataset.
